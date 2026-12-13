@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shaik Ahmed | Interactive Developer Portfolio</title>
+
+  <!-- Google Fonts: Poppins & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <!-- External Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Top Reading Progress Bar -->
+  <div id="scroll-progress"></div>
+
+  <!-- Interactive Particle Background -->
+  <canvas id="particle-canvas"></canvas>
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
+
+  <!-- Header & Navigation -->
+  <header class="site-header">
+    <a href="#home" class="logo">Shaik<span>.dev</span></a>
+
+    <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Menu">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <nav class="navbar" id="navbar">
+      <a href="#home" class="active">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="hero-content reveal">
+        <div class="hero-badge">
+          <span class="dot"></span>
+          <span>Available for Internships &amp; Web Projects</span>
+        </div>
+
+        <h1>Hi, I'm <span class="gradient-text">Shaik Ahmed</span></h1>
+
+        <div class="typewriter-row">
+          I build <span class="typewriter-text" id="typewriter"></span>
+        </div>
+
+        <p class="hero-desc">
+          Computer Science Engineering student passionate about crafting responsive web interfaces,
+          interactive JavaScript experiences, and intelligent software solutions.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">
+            <i class="fa-solid fa-rocket"></i> Explore Projects
+          </a>
+          <a href="#contact" class="btn btn-outline">
+            <i class="fa-regular fa-paper-plane"></i> Let's Connect
+          </a>
+          <a href="Shaik_Ahmed_CV.pdf" class="btn btn-outline" download>
+            <i class="fa-solid fa-download"></i> Download CV
+          </a>
+        </div>
+
+        <div class="social-strip">
+          <a href="#contact" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+          <a href="#contact" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#contact" aria-label="CodePen"><i class="fa-brands fa-codepen"></i></a>
+          <a href="#contact" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+        </div>
+      </div>
+
+      <!-- Profile Photo Card -->
+      <div class="profile-card reveal" id="profile-card">
+        <div class="profile-photo-frame">
+          <img src="Shaik_Ahmed.jpeg" alt="Portrait of Shaik Ahmed" class="profile-photo" onerror="this.style.display='none'">
+          <div class="profile-fallback" aria-hidden="true">SA</div>
+        </div>
+        <div class="profile-status">
+          <span class="profile-status-dot"></span>
+          <span>Open to opportunities</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+      <div class="section-header reveal">
+        <span class="section-tag">About Me</span>
+        <h2>Turning Ideas Into Interactive Web Experiences</h2>
+        <p>
+          Focused on clean structure, modern responsive layouts, and hands-on problem solving across web development and core computer science.
+        </p>
+      </div>
+
+      <div class="about-grid">
+        <article class="stat-card reveal">
+          <i class="fa-solid fa-code"></i>
+          <h3>Frontend Craft</h3>
+          <p>Building accessible, responsive layouts with semantic HTML5, CSS Grid/Flexbox, and vanilla JavaScript.</p>
+        </article>
+
+        <article class="stat-card reveal">
+          <i class="fa-solid fa-brain"></i>
+          <h3>AI &amp; Python</h3>
+          <p>Exploring Machine Learning, Deep Learning, and Python fundamentals to build smarter applications.</p>
+        </article>
+
+        <article class="stat-card reveal">
+          <i class="fa-solid fa-network-wired"></i>
+          <h3>Systems &amp; Networks</h3>
+          <p>Understanding how data moves across the web through Cisco Networking and Node.js fundamentals.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section">
+      <div class="section-header reveal">
+        <span class="section-tag">Tech Stack</span>
+        <h2>Skills &amp; Proficiency</h2>
+        <p>Filter by domain to inspect core technologies and tools.</p>
+      </div>
+
+      <div class="skill-tabs reveal">
+        <button class="tab-btn active" data-skill-cat="all">All Skills</button>
+        <button class="tab-btn" data-skill-cat="frontend">Frontend Web</button>
+        <button class="tab-btn" data-skill-cat="backend">Programming &amp; AI</button>
+      </div>
+
+      <div class="skills-grid" id="skills-grid">
+        <div class="skill-item reveal" data-cat="frontend">
+          <div class="skill-top"><span>HTML5 &amp; Semantic Markup</span><span>92%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="92%"></div></div>
+        </div>
+        <div class="skill-item reveal" data-cat="frontend">
+          <div class="skill-top"><span>CSS3, Flexbox, Grid &amp; Animations</span><span>88%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="88%"></div></div>
+        </div>
+        <div class="skill-item reveal" data-cat="frontend">
+          <div class="skill-top"><span>JavaScript (DOM &amp; Events)</span><span>82%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="82%"></div></div>
+        </div>
+        <div class="skill-item reveal" data-cat="backend">
+          <div class="skill-top"><span>Python Programming</span><span>80%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="80%"></div></div>
+        </div>
+        <div class="skill-item reveal" data-cat="backend">
+          <div class="skill-top"><span>Machine Learning Fundamentals</span><span>72%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="72%"></div></div>
+        </div>
+        <div class="skill-item reveal" data-cat="backend">
+          <div class="skill-top"><span>Node.js Basics</span><span>68%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="68%"></div></div>
+        </div>
+        <div class="skill-item reveal" data-cat="backend">
+          <div class="skill-top"><span>Cisco Networking</span><span>74%</span></div>
+          <div class="skill-bar"><div class="skill-fill" data-width="74%"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section">
+      <div class="section-header reveal">
+        <span class="section-tag">Selected Work</span>
+        <h2>Projects &amp; Experiments</h2>
+        <p>Explore frontend builds and hands-on technical projects.</p>
+      </div>
+
+      <div class="filter-bar reveal">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="web">Web</button>
+        <button class="filter-btn" data-filter="python">Python</button>
+      </div>
+
+      <div class="projects-grid">
+        <article class="project-card reveal" data-category="web">
+          <div>
+            <div class="project-icon"><i class="fa-solid fa-globe"></i></div>
+            <h3>Interactive Portfolio</h3>
+            <p>A modern personal portfolio featuring animation, filtering, and live theme switching.</p>
+            <div class="tag-list"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+          </div>
+          <button class="demo-trigger" data-title="Interactive Portfolio" data-log="Portfolio loaded successfully. Responsive UI and interactions are active.">
+            View Demo <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </article>
+
+        <article class="project-card reveal" data-category="python">
+          <div>
+            <div class="project-icon"><i class="fa-solid fa-robot"></i></div>
+            <h3>Python ML Prototype</h3>
+            <p>An exploratory machine-learning project for processing data and making predictions.</p>
+            <div class="tag-list"><span class="tag">Python</span><span class="tag">ML</span><span class="tag">Pandas</span></div>
+          </div>
+          <button class="demo-trigger" data-title="Python ML Prototype" data-log="Model training complete. Accuracy report and predictions are ready.">
+            View Demo <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </article>
+
+        <article class="project-card reveal" data-category="web">
+          <div>
+            <div class="project-icon"><i class="fa-solid fa-code"></i></div>
+            <h3>JavaScript Mini Apps</h3>
+            <p>A collection of practical browser applications built with DOM APIs and modern JavaScript.</p>
+            <div class="tag-list"><span class="tag">JavaScript</span><span class="tag">DOM</span><span class="tag">UI</span></div>
+          </div>
+          <button class="demo-trigger" data-title="JavaScript Mini Apps" data-log="All mini-app modules initialized successfully in the browser.">
+            View Demo <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <!-- Project Modal -->
+    <div class="modal-backdrop" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-box">
+        <button class="modal-close" id="modal-close" aria-label="Close project details"><i class="fa-solid fa-xmark"></i></button>
+        <h3 id="modal-title">Project</h3>
+        <p class="modal-subtitle">Demo status output</p>
+        <pre class="modal-output" id="modal-log"></pre>
+      </div>
+    </div>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+      <div class="section-header reveal">
+        <span class="section-tag">Contact</span>
+        <h2>Let's Work Together</h2>
+        <p>Have an internship, project, or collaboration in mind? Send a message.</p>
+      </div>
+
+      <div class="contact-wrapper reveal">
+        <div class="contact-info">
+          <h3>Get in touch</h3>
+          <p>I'm available for internships and web development projects.</p>
+          <div class="copy-email-box">
+            <span id="email-text">shaikahmed@example.com</span>
+            <button class="copy-btn" id="copy-email-btn" type="button">Copy</button>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contact-form">
+          <div class="form-group">
+            <input id="sender-name" type="text" placeholder="Your name" required>
+          </div>
+          <div class="form-group">
+            <input id="sender-email" type="email" placeholder="Your email" required>
+          </div>
+          <div class="form-group">
+            <textarea id="sender-msg" rows="5" placeholder="Your message" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Send Message</button>
+          <p class="form-feedback" id="form-feedback" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Theme Dock -->
+  <div class="theme-dock" aria-label="Theme color selector">
+    <button class="swatch active" data-accent="#38bdf8" data-secondary="#818cf8" data-glow="rgba(56, 189, 248, 0.35)" style="background:#38bdf8" aria-label="Blue theme"></button>
+    <button class="swatch" data-accent="#22c55e" data-secondary="#2dd4bf" data-glow="rgba(34, 197, 94, 0.35)" style="background:#22c55e" aria-label="Green theme"></button>
+    <button class="swatch" data-accent="#f97316" data-secondary="#f43f5e" data-glow="rgba(249, 115, 22, 0.35)" style="background:#f97316" aria-label="Orange theme"></button>
+  </div>
+
+  <footer class="footer">
+    © <span id="year"></span> Shaik Ahmed. Built with HTML, CSS &amp; JavaScript.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
