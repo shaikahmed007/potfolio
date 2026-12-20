@@ -1,0 +1,11 @@
+(() => {
+const launcher=document.getElementById('chat-launcher'),panel=document.getElementById('chat-panel'),closeBtn=document.getElementById('chat-close'),form=document.getElementById('chat-form'),input=document.getElementById('chat-input'),sendBtn=document.getElementById('chat-send'),messages=document.getElementById('chat-messages'),suggestions=document.getElementById('chat-suggestions');
+if(!launcher||!panel||!form||!input||!messages)return;const history=[];
+function toggle(open){panel.classList.toggle('open',open);panel.setAttribute('aria-hidden',String(!open));launcher.setAttribute('aria-expanded',String(open));if(open)input.focus()}
+function addMessage(text,who,extra=''){const el=document.createElement('div');el.className='chat-bubble '+who+(extra?' '+extra:'');el.textContent=text;messages.appendChild(el);messages.scrollTop=messages.scrollHeight;return el}
+launcher.addEventListener('click',()=>toggle(!panel.classList.contains('open')));closeBtn.addEventListener('click',()=>toggle(false));document.addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)});
+suggestions?.addEventListener('click',e=>{const b=e.target.closest('button[data-prompt]');if(b){input.value=b.dataset.prompt;form.requestSubmit()}});
+form.addEventListener('submit',async e=>{e.preventDefault();const message=input.value.trim();if(!message||sendBtn.disabled)return;addMessage(message,'user');input.value='';suggestions?.remove();sendBtn.disabled=true;const pending=addMessage('Thinking…','bot');
+try{const res=await fetch('/.netlify/functions/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message,history:history.slice(-8)})});const data=await res.json().catch(()=>({}));if(!res.ok)throw new Error(data.error||'Assistant unavailable. Please try again.');pending.textContent=data.reply||'No response received.';history.push({role:'user',text:message},{role:'model',text:pending.textContent});if(history.length>12)history.splice(0,history.length-12)}
+catch(err){pending.textContent=err.message||'Something went wrong.';pending.classList.add('error')}finally{sendBtn.disabled=false;input.focus();messages.scrollTop=messages.scrollHeight}});
+})();
